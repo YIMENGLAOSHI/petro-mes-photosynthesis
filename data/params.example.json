@@ -1,0 +1,19 @@
+{
+  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
+  "_benchmark": "MES 乙酸产率 g/L/d 级、无中试(2020–2025)",
+  "_ranges": [
+    "faradaic_eff",
+    "cell_voltage"
+  ],
+  "unit": "kWh/kg 乙酸",
+  "seed": 20261214,
+  "n_monte": 5000,
+  "faradaic_eff": {
+    "min": 0.3,
+    "max": 0.9
+  },
+  "cell_voltage": {
+    "min": 2.0,
+    "max": 4.5
+  }
+}

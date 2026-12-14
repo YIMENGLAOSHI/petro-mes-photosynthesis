@@ -1,0 +1,129 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-MES-0001",
+  "title": "微生物电合成 可复算脚手架 + 独立复算",
+  "subject": "固定种子+文献参数下模型运行并经 Halton 独立复算是否容差内一致",
+  "level": "numerically_reproduced",
+  "levelClaim": {
+    "permits": [
+      "该脚手架真实运行且独立数值法在容差内复现 p50"
+    ],
+    "forbids": [
+      "数值为真实产业值",
+      "参数一手装置",
+      "可推广规模",
+      "外部方已验证"
+    ]
+  },
+  "synthetic": false,
+  "basis": "python 真实执行 tools/mes_rate.py 与 tools/repro_independent.py;源码/输出哈希登记;参数取文献区间。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "模型运行并产出分布",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Halton 独立复算与原 MC p50 一致",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "该值代表真实工业数值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "微生物电合成",
+    "validWithin": "文献参数+固定种子;简化单段模型",
+    "excluded": [
+      "一手装置数据",
+      "工业规模",
+      "全流程",
+      "外部验证"
+    ]
+  },
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T19:02:09Z",
+    "note": "本地真实执行;同作者第二实现,非外部方"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/mes_rate.py",
+    "workingDirectory": "petro-mes-photosynthesis",
+    "sourceSha256": "6493e9f374a47f2492b882df50eeea7efd60578e8bf8e177e937c7f4f030e63d",
+    "receiptSha256": "03b7f9f210597d4582617f7ed48c2cb4cb497cfdb254390d783011857e82fa73",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 26.791,
+        "p50": 43.564,
+        "p90": 77.208,
+        "mean": 48.024,
+        "unit": "kWh/kg 乙酸",
+        "benchmark": "MES 乙酸产率 g/L/d 级、无中试(2020–2025)"
+      }
+    },
+    "attested": false,
+    "axioms": [],
+    "dependencies": []
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "inputSha256": "10fede446005e322a2b172d481a15902891f267cbf303e0ca775cc32b815c00c",
+    "outputSha256": "465d68aa1694fb7e8284be1b093a2ec96c47bbde9bc84a061f4aa28d7ca281f1",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%%",
+    "original_p50": 43.564,
+    "independent_p50": 43.354,
+    "rel_dev": 0.0048,
+    "method": "Halton 低差异 vs 伪随机蒙特卡洛"
+  },
+  "sources": [
+    {
+      "label": "MES 文献",
+      "locator": "https://www.nature.com/naturecatalysed",
+      "tier": "preprint"
+    }
+  ],
+  "limitations": [
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置",
+    "独立复算为同作者第二实现(Halton),非外部方",
+    "未迁移 BioSTEAM/PyPSA/Cantera(PyPI 不可达)"
+  ],
+  "counterexamples": [
+    "把 p50 当真实产业值即为越界(SID-F8)"
+  ],
+  "nextAction": "外部独立方(异作者/异环境)复现 → 升 externally_validated",
+  "history": [
+    {
+      "at": "2026-12-14T19:02:09Z",
+      "action": "create",
+      "detail": "模型+独立复算,level=numerically_reproduced"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "petro",
+    "numerically_reproduced",
+    "petro-mes-photosynthesis"
+  ]
+}
